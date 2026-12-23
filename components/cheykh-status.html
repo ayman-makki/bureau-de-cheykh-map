@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statut du Cheykh</title>
+<script src="https://play.workadventu.re/iframe_api.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+    background: #2b1d14; color: #f6eedb; border: 3px solid #d6a840;
+    display: flex; align-items: center; justify-content: center; gap: 4vw; padding: 4vh 3vw;
+    overflow: hidden; line-height: 1.15;
+  }
+  .dot { width: 18vh; height: 18vh; min-width: 10px; min-height: 10px; border-radius: 50%; background: #6b6b6b;
+         box-shadow: 0 0 10px currentColor; flex: none; }
+  .title { font-size: max(8px, 12vh); color: #d6a840; }
+  .fr { font-size: max(11px, 20vh); font-weight: 700; }
+  .ar { font-size: max(11px, 18vh); }
+</style>
+</head>
+<body>
+  <div class="dot" id="dot"></div>
+  <div>
+    <div class="title">Le Cheykh · الشيخ</div>
+    <div class="fr" id="fr">…</div>
+    <div class="ar" id="ar"></div>
+  </div>
+<script>
+  const S = {
+    available: ["Disponible", "متاح", "#1fa35f"],
+    meeting: ["En entretien", "في اجتماع", "#d0463f"],
+    busy: ["Occupé", "مشغول", "#e0921e"],
+    prayer: ["En prière", "في الصلاة", "#2f86c4"],
+    away: ["Absent", "غائب", "#8a8a8a"],
+  };
+  function show(v) {
+    const s = S[v] || S.available;
+    document.getElementById("fr").textContent = s[0];
+    document.getElementById("ar").textContent = s[1];
+    const dot = document.getElementById("dot");
+    dot.style.background = s[2];
+    dot.style.color = s[2];
+  }
+  WA.onInit().then(() => {
+    show(WA.state.loadVariable("cheykhStatus"));
+    WA.state.onVariableChange("cheykhStatus").subscribe(show);
+  });
+</script>
+</body>
+</html>
