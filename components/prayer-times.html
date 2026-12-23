@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horaires de prière</title>
+<style>
+  :root { --green: #154d33; --gold: #d6a840; --cream: #f6eedb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+    background: var(--green);
+    background-image: radial-gradient(circle at 50% 50%, rgba(214,168,64,.12) 0 2px, transparent 3px);
+    background-size: 14px 14px;
+    color: var(--cream);
+    border: 3px solid var(--gold);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4vh 3vw; gap: 3vh;
+  }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 2vw; }
+  h1 { font-size: max(11px, 6vh); color: var(--gold); font-weight: 700; }
+  .date { font-size: max(9px, 4.5vh); opacity: .9; text-align: right; }
+  ul { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5vw; }
+  li { background: rgba(0,0,0,.22); border-radius: 6px; padding: 2vh .5vw; text-align: center; border: 1px solid transparent; }
+  li.next { border-color: var(--gold); background: rgba(214,168,64,.22); }
+  .ar { font-size: max(10px, 6vh); color: var(--gold); }
+  .fr { font-size: max(8px, 3.6vh); text-transform: uppercase; letter-spacing: .05em; opacity: .85; }
+  .t { font-size: max(11px, 8vh); font-weight: 700; font-variant-numeric: tabular-nums; }
+  footer { font-size: max(8px, 3.5vh); text-align: center; opacity: .85; }
+  body.compact { padding: 2px 4px; gap: 2px; border-width: 2px; }
+  body.compact header, body.compact footer { display: none; }
+  body.compact ul { gap: 2px; }
+  body.compact li { padding: 1px 0; border-radius: 3px; }
+  body.compact .fr { display: none; }
+  .error { text-align: center; font-size: max(10px, 5vh); }
+</style>
+</head>
+<body>
+  <header><h1>مواقيت الصلاة · <span id="city"></span></h1><div class="date" id="date"></div></header>
+  <ul id="list"></ul>
+  <footer id="next"></footer>
+<script>
+  const q = new URLSearchParams(location.search);
+  const city = q.get("city") || "Kenitra", country = q.get("country") || "Morocco", method = q.get("method") || "21";
+  if (q.get("compact")) document.body.classList.add("compact");
+  document.getElementById("city").textContent = city;
+  const P = [["Fajr","Fajr","الفجر"],["Sunrise","Chourouk","الشروق"],["Dhuhr","Dhuhr","الظهر"],["Asr","Asr","العصر"],["Maghrib","Maghrib","المغرب"],["Isha","Isha","العشاء"]]
+    .filter(p => p[0] !== "Sunrise");
+  let data;
+  const minutes = s => { const [h, m] = s.slice(0, 5).split(":").map(Number); return h * 60 + m; };
+  function nowIn(tz) {
+    const p = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+    return (Number(p.find(x => x.type === "hour").value) % 24) * 60 + Number(p.find(x => x.type === "minute").value);
+  }
+  function render() {
+    const t = data.timings, now = nowIn(data.meta.timezone);
+    const next = P.find(p => minutes(t[p[0]]) > now) || P[0];
+    document.getElementById("list").innerHTML = P.map(p =>
+      `<li class="${p === next ? "next" : ""}"><div class="ar">${p[2]}</div><div class="fr">${p[1]}</div><div class="t">${t[p[0]].slice(0, 5)}</div></li>`).join("");
+    const h = data.date.hijri;
+    document.getElementById("date").textContent = `${h.day} ${h.month.ar} ${h.year} · ${data.date.readable}`;
+    let diff = minutes(t[next[0]]) - now; if (diff < 0) diff += 1440;
+    document.getElementById("next").textContent = `Prochaine prière : ${next[1]} (${next[2]}) dans ${Math.floor(diff / 60)} h ${String(diff % 60).padStart(2, "0")}`;
+  }
+  async function load() {
+    try {
+      const r = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${method}`);
+      data = (await r.json()).data;
+      render();
+    } catch (e) {
+      document.getElementById("list").innerHTML = `<li class="error" style="grid-column:1/-1">Horaires indisponibles</li>`;
+    }
+  }
+  load();
+  setInterval(() => data && render(), 30000);
+  setInterval(load, 3 * 3600 * 1000);
+</script>
+</body>
+</html>

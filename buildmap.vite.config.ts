@@ -1,8 +1,20 @@
 import 'dotenv/config';
-import { defineConfig } from "vite";
+import { cpSync } from "node:fs";
+import { defineConfig, Plugin } from "vite";
 import { getMaps, getMapsOptimizers, getMapsScripts, LogLevel, OptimizeOptions } from "wa-map-optimizer-vite";
 
 const maps = getMaps();
+
+// The dev server serves the project root, so custom components and sounds live in root folders;
+// copy them next to the maps in the build.
+const copyRootFolders = (folders: string[]): Plugin => ({
+    name: "copy-root-folders",
+    closeBundle() {
+        for (const folder of folders) {
+            cpSync(folder, `dist/${folder}`, { recursive: true });
+        }
+    },
+});
 
 let optimizerOptions: OptimizeOptions = {
     logs: process.env.LOG_LEVEL && process.env.LOG_LEVEL in LogLevel ? LogLevel[process.env.LOG_LEVEL] : LogLevel.NORMAL,
@@ -36,5 +48,6 @@ export default defineConfig({
     },
     plugins: [
         ...getMapsOptimizers(maps, optimizerOptions),
+        copyRootFolders(["components", "sounds"]),
     ],
 });

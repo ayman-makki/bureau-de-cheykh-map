@@ -64581,7 +64581,7 @@
       {
        "name": "url",
        "type": "string",
-       "value": "prayer-times.html?compact=1&city=Kenitra&country=Morocco"
+       "value": "components/prayer-times.html?compact=1&city=Kenitra&country=Morocco"
       },
       {
        "name": "allowApi",
@@ -65022,7 +65022,7 @@
       {
        "name": "url",
        "type": "string",
-       "value": "cheykh-status.html"
+       "value": "components/cheykh-status.html"
       },
       {
        "name": "allowApi",
@@ -65067,7 +65067,7 @@
       {
        "name": "bellButtonText",
        "type": "string",
-       "value": "🔔 Sonner / دق الجرس"
+       "value": "🔔 Sonner"
       }
      ],
      "rotation": 0,
@@ -65077,10 +65077,10 @@
     {
      "name": "cheykhBellPopup",
      "type": "",
-     "x": 992,
-     "y": 1288,
-     "width": 96,
-     "height": 40,
+     "x": 928,
+     "y": 1280,
+     "width": 160,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "id": 34
@@ -65107,7 +65107,7 @@
       {
        "name": "url",
        "type": "string",
-       "value": "prayer-times.html?city=Kenitra&country=Morocco"
+       "value": "components/prayer-times.html?city=Kenitra&country=Morocco"
       },
       {
        "name": "allowApi",

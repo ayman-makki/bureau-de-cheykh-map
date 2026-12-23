@@ -1,5 +1,5 @@
 {
-  "name": "workadventure-map-starter-kit",
+  "name": "bureau-de-cheykh-map",
   "version": "3.3.18",
   "license": "MIT",
   "type": "module",
@@ -8,8 +8,10 @@
     "dev": "vite --config web.vite.config.ts",
     "buildmap": "tsc && vite build --config buildmap.vite.config.ts",
     "preview": "vite preview --config buildmap.vite.config.ts --outDir dist",
-    "upload": "npm run buildmap && upload-wa-map",
-    "upload-only": "upload-wa-map"
+    "map": "python3 tools/build.py",
+    "signs": "python3 tools/build.py --signs",
+    "sounds": "python3 tools/sounds.py",
+    "deploy": "bash tools/deploy.sh"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",

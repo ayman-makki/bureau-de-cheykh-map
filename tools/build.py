@@ -378,7 +378,7 @@ def build_bureau(ts, signs) -> Builder:
     b.put("shoe_rack", 51, 17); b.put("shoe_rack", 67, 17)
     for x, y in ((54, 11), (60, 11), (66, 11), (54, 16), (60, 16), (66, 16)):
         b.put("lantern", x, y, "above")
-    b.website("prayer-board-musalla", 51, 4, 4, 2, f"prayer-times.html?compact=1&city={CITY}&country={COUNTRY}")
+    b.website("prayer-board-musalla", 51, 4, 4, 2, f"components/prayer-times.html?compact=1&city={CITY}&country={COUNTRY}")
     b.area("musalla", 51, 4, 68, 18, silent=True)
     b.area("wudu", 44, 4, 49, 18, silent=True)
 
@@ -479,15 +479,15 @@ def build_bureau(ts, signs) -> Builder:
     # ---------------- waiting room (x 28..43, y 38..44)
     b.put("sign_cheykh", 31, 38, "walldecor", "signs")
     b.put("window", 29, 38, "walldecor")
-    b.website("cheykh-status-board", 39, 38, 4, 2, "cheykh-status.html", allow_api=True)
+    b.website("cheykh-status-board", 39, 38, 4, 2, "components/cheykh-status.html", allow_api=True)
     b.put("plant", 28, 39); b.put("plant", 43, 39)
     b.put("bench", 28, 42); b.put("bench", 30, 42); b.put("bench", 40, 42); b.put("bench", 42, 42)
     b.put("tea_table", 32, 43); b.put("cushion", 31, 44); b.put("cushion", 33, 44)
     b.put("lantern", 33, 41, "above"); b.put("lantern", 39, 41, "above")
     b.area("waiting-room", 28, 38, 43, 44)
     b.area("cheykh-bell", 34, 40, 37, 41, bellVariable="cheykhBell", bellPopup="cheykhBellPopup",
-           bellButtonText="🔔 Sonner / دق الجرس")
-    b.rect("cheykhBellPopup", 31 * T, 40 * T + 8, 3 * T, 40)
+           bellButtonText="🔔 Sonner")
+    b.rect("cheykhBellPopup", 29 * T, 40 * T, 5 * T, 48)
     b.rect("cheykhStatusPopup", 30 * T, 42 * T, 5 * T, 40)
 
     # ---------------- riad (x 24..47, y 46..57)
@@ -496,7 +496,7 @@ def build_bureau(ts, signs) -> Builder:
     b.put("orange_tree", 27, 54, top_rows=2); b.put("orange_tree", 43, 54, top_rows=2)
     b.put("bench", 30, 51); b.put("bench", 40, 51)
     b.put("bench", 30, 55); b.put("bench", 40, 55)
-    b.website("prayer-board-riad", 27, 46, 6, 2, f"prayer-times.html?city={CITY}&country={COUNTRY}")
+    b.website("prayer-board-riad", 27, 46, 6, 2, f"components/prayer-times.html?city={CITY}&country={COUNTRY}")
     b.put("sign_waiting", 38, 46, "walldecor", "signs")
     b.put("sign_riad", 42, 46, "walldecor", "signs")
     b.area("riad-fountain", 33, 49, 38, 54, playAudio="sounds/fountain.mp3", audioLoop=True, audioVolume=0.25)
