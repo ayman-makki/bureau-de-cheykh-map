@@ -340,8 +340,9 @@ def build_bureau(ts, signs) -> Builder:
     b.area("cheykh-desk", 19, 5, 22, 5)
 
     # ---------------- courtyard (x 3..43, y 10..17): the waiting area is in front of the Cheykh's door
-    b.put("sign_cheykh", 18, 10, "walldecor", "signs")
-    b.website("cheykh-status-board", 24, 10, 4, 2, "components/cheykh-status.html", allow_api=True)
+    # the keypad opens to the right of the door, so the status screen goes on the left
+    b.website("cheykh-status-board", 18, 10, 4, 2, "components/cheykh-status.html", allow_api=True)
+    b.put("sign_cheykh", 24, 10, "walldecor", "signs")
     b.area("waiting-room", 15, 12, 30, 17)
     b.area("cheykh-bell", 21, 12, 24, 13, bellVariable="cheykhBell", bellPopup="cheykhBellPopup",
            bellButtonText="🔔 Sonner")
