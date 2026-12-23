@@ -27,3 +27,4 @@ dist.zip
 
 # generated previews are kept; build output is not
 build/
+__pycache__/
