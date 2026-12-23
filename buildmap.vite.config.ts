@@ -48,6 +48,6 @@ export default defineConfig({
     },
     plugins: [
         ...getMapsOptimizers(maps, optimizerOptions),
-        copyRootFolders(["components", "sounds"]),
+        copyRootFolders(["components", "sounds", "tilesets"]),
     ],
 });
