@@ -12,7 +12,7 @@ Carte compacte pour 5 à 10 personnes : tout s'ouvre sur un petit riad central.
 |---|---|
 | Bureau du Cheykh (au centre, en haut) | Porte verrouillée : sonnette, digicode, ouverture sans code avec le tag `cheykh` ; podium qui diffuse à toute la carte ; bouton de statut au bureau (Disponible, En entretien, Occupé, En prière, Absent) |
 | Devant sa porte, dans le riad | Sonnette, digicode, panneau de statut en direct, bancs |
-| 8 petits bureaux (4 × 4 cases, la taille d'une bulle) | Plaque nominative à côté de chaque porte |
+| 4 bureaux (4 × 4 cases, la taille d’une bulle) : Ayman, Nessim, Frère 1, Frère 2 | Plaque nominative à côté de chaque porte |
 | Salle de conférence | Visio, écran, tableau blanc partagé (WBO) |
 | Espace thé | Canapé, thé, bulles de proximité |
 | Riad, entrée | Fontaine avec son (`playAudio`), bulles de proximité |

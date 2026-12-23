@@ -242,52 +242,47 @@ class Builder:
 # =====================================================================================
 
 def build_bureau(ts, signs) -> Builder:
-    """Compact office for about ten people.
+    """Compact office for 5 to 10 people.
 
-    North row: offices 1-3, the Cheykh's office, offices 4-6. Middle: the courtyard (riad) everyone
-    passes through. South row: offices 7-8, tea corner, entrance passage, conference room.
+    North row: offices 1-2, the Cheykh's office, offices 3-4. Middle: the courtyard (riad) everyone
+    passes through; the Cheykh's door opens onto it. South row: tea corner, entrance, conference room.
     Offices are 4 x 4 walkable tiles, about the size of a conversation bubble.
     """
-    W, H = 47, 31
+    W, H = 37, 31
     b = Builder(W, H, ts, signs)
     rng = random.Random(7)
-    top = [3, 8, 13, 30, 35, 40]          # x of the first interior column, offices 1-6
-    bottom = [3, 8]                       # offices 7-8
+    offices = [3, 8, 25, 30]               # x of the first interior column of offices 1-4
 
     # ---------------- floors
     b.fill("floor", 0, 0, W - 1, H - 1, lambda x, y: "grass2" if rng.random() < 0.12 else "grass")
-    b.fill("floor", 3, 3, 43, 24, "bejmat")
-    for x0 in top:
+    b.fill("floor", 3, 3, 33, 24, "bejmat")
+    for x0 in offices:
         b.fill("floor", x0, 3, x0 + 3, 8, "wood")
-    for x0 in bottom:
-        b.fill("floor", x0, 19, x0 + 3, 24, "wood")
-    b.fill("floor", 18, 3, 28, 8, "marble")                                    # Cheykh
-    b.fill("floor", 3, 10, 43, 17, lambda x, y: "zellige" if (x + y) % 2 == 0 else "zellige2")  # riad
-    b.fill("floor", 13, 19, 19, 24, "carpet")                                  # tea corner
-    b.fill("floor", 26, 19, 43, 24, "wood")                                    # conference
-    b.fill("floor", 21, 19, 24, 30, "path")                                    # entrance and garden path
+    b.fill("floor", 13, 3, 23, 8, "marble")                                    # Cheykh
+    b.fill("floor", 3, 10, 33, 17, lambda x, y: "zellige" if (x + y) % 2 == 0 else "zellige2")  # riad
+    b.fill("floor", 3, 19, 14, 24, "carpet")                                   # tea corner
+    b.fill("floor", 21, 19, 33, 24, "wood")                                    # conference
+    b.fill("floor", 16, 19, 19, 30, "path")                                    # entrance and garden path
     b.fill("floor", 0, 29, W - 1, 30, "path")
 
     # ---------------- walls
-    b.hwall(2, 2, 44); b.hwall(25, 2, 44); b.vwall(2, 2, 25); b.vwall(44, 2, 25)
-    b.hwall(9, 2, 44); b.hwall(18, 2, 44)
-    for x in (7, 12, 17, 29, 34, 39):
+    b.hwall(2, 2, 34); b.hwall(25, 2, 34); b.vwall(2, 2, 25); b.vwall(34, 2, 25)
+    b.hwall(9, 2, 34); b.hwall(18, 2, 34)
+    for x in (7, 12, 24, 29):
         b.vwall(x, 2, 9)
-    for x in (7, 12, 20, 25):
+    for x in (15, 20):
         b.vwall(x, 18, 25)
-    for x0 in top:
+    for x0 in offices:
         b.gap(x0 + 3, 9, x0 + 3, 9)
-    for x0 in bottom:
-        b.gap(x0 + 3, 18, x0 + 3, 18)
-    b.gap(22, 9, 23, 9)                                                        # Cheykh door
-    b.gap(16, 18, 18, 18, door=False)                                          # tea corner opening
-    b.gap(21, 18, 24, 18, door=False)                                          # entrance passage
-    b.gap(33, 18, 34, 18)                                                      # conference door
-    b.gap(22, 25, 23, 25)                                                      # main gate
+    b.gap(17, 9, 18, 9)                                                        # Cheykh door
+    b.gap(8, 18, 10, 18, door=False)                                           # tea corner opening
+    b.gap(16, 18, 19, 18, door=False)                                          # entrance passage
+    b.gap(26, 18, 27, 18)                                                      # conference door
+    b.gap(17, 25, 18, 25)                                                      # main gate
     b.finish_walls(lambda x, y: y > 25)
 
-    # ---------------- offices 1-8
-    for n, x0 in enumerate(top, 1):        # door on the south wall, plate on the courtyard face
+    # ---------------- offices 1-4: door on the south wall, plate on the courtyard face
+    for n, x0 in enumerate(offices, 1):
         b.put("window", x0 + 1, 3, "walldecor")
         b.put("plant", x0 + 3, 4)
         b.put("office_desk", x0 + 1, 6)
@@ -296,104 +291,97 @@ def build_bureau(ts, signs) -> Builder:
         b.put("lantern", x0, 6, "above")
         b.put(f"plate{n}", x0, 10, "walldecor", "signs")
         b.area(f"bureau-{n}", x0, 3, x0 + 3, 8)
-    for n, x0 in enumerate(bottom, 7):     # door on the north wall, plate on top of that wall
-        b.put("window", x0 + 1, 19, "walldecor")
-        b.put("plant", x0, 20)
-        b.put("office_desk", x0 + 1, 22)
-        b.put("chair_front", x0 + 2, 21)
-        b.put("chair_back", x0 + 1, 24)
-        b.put("lantern", x0 + 3, 22, "above")
-        b.put(f"plate{n}", x0, 18, "walldecor", "signs")
-        b.area(f"bureau-{n}", x0, 19, x0 + 3, 24)
 
-    # ---------------- Cheykh office (x 18..28, y 3..8)
-    b.put("bismillah", 21, 3, "walldecor")
-    b.put("med_allah", 19, 3, "walldecor"); b.put("med_muhammad", 26, 3, "walldecor")
-    b.put("window", 18, 3, "walldecor"); b.put("window", 25, 3, "walldecor")
-    b.put("rug", 19, 5, "floor2")
-    b.put("cheykh_desk", 19, 6)
-    b.put("chair_front", 20, 5); b.put("chair_back", 20, 8); b.put("chair_back", 21, 8)
-    b.put("tea_table", 18, 8)
-    b.fill("floor", 25, 5, 28, 7, "stage")                                      # podium
-    b.fill("floor", 25, 8, 28, 8, "stage_front")
-    b.put("lectern", 27, 5)
-    b.put("plant", 28, 4)
-    b.put("lantern", 23, 6, "above")
-    b.area("cheykh-podium", 25, 5, 28, 7)
-    b.variable("podiumLive", 26 * T, 5 * T, default=False, persist=False)
-    b.special_block("door_closed", "door_closed", 22, 10)
-    b.special_block("door_open", "door_open", 22, 10, visible=False)
-    b.special("doorstep-cheykh-in", [(x, y) for x in (22, 23) for y in range(8, 12)],
+    # ---------------- Cheykh office (x 13..23, y 3..8)
+    b.put("bismillah", 16, 3, "walldecor")
+    b.put("med_allah", 14, 3, "walldecor"); b.put("med_muhammad", 21, 3, "walldecor")
+    b.put("window", 13, 3, "walldecor"); b.put("window", 20, 3, "walldecor")
+    b.put("rug", 14, 5, "floor2")
+    b.put("cheykh_desk", 14, 6)
+    b.put("chair_front", 15, 5); b.put("chair_back", 15, 8); b.put("chair_back", 16, 8)
+    b.put("tea_table", 13, 8)
+    b.fill("floor", 20, 5, 23, 7, "stage")                                      # podium
+    b.fill("floor", 20, 8, 23, 8, "stage_front")
+    b.put("lectern", 22, 5)
+    b.put("plant", 23, 4)
+    b.put("lantern", 18, 6, "above")
+    b.area("cheykh-podium", 20, 5, 23, 7)
+    b.variable("podiumLive", 21 * T, 5 * T, default=False, persist=False)
+    b.special_block("door_closed", "door_closed", 17, 10)
+    b.special_block("door_open", "door_open", 17, 10, visible=False)
+    b.special("doorstep-cheykh-in", [(x, y) for x in (17, 18) for y in range(8, 12)],
               props={"doorVariable": "cheykhDoor", "autoClose": True,
                      "openTriggerMessage": "ESPACE : ouvrir la porte",
                      "closeTriggerMessage": "ESPACE : fermer la porte"})
-    b.special("doorstep-cheykh-out", [(x, y) for x in (22, 23) for y in (12, 13)],
+    b.special("doorstep-cheykh-out", [(x, y) for x in (17, 18) for y in (12, 13)],
               props={"doorVariable": "cheykhDoor", "tag": "cheykh", "code": DOOR_CODE,
                      "openTriggerMessage": "ESPACE : ouvrir la porte",
                      "closeTriggerMessage": "ESPACE : fermer la porte"})
-    b.variable("cheykhDoor", 23 * T, 10 * T, door=True, default=False, persist=True,
+    b.variable("cheykhDoor", 18 * T, 10 * T, door=True, default=False, persist=True,
                openLayer="door_open", closeLayer="door_closed",
                openSound="sounds/door-open.mp3", closeSound="sounds/door-close.mp3", soundRadius=400)
-    b.variable("cheykhBell", 21 * T, 6 * T, bell=True, bellSound="sounds/doorbell.mp3", soundRadius=400)
-    b.variable("cheykhStatus", 21 * T, 7 * T, default="available", persist=True)
-    b.area("cheykh-office", 18, 3, 28, 8, focusable=True, zoom_margin=0.25)
-    b.area("cheykh-desk", 19, 5, 22, 5)
+    b.variable("cheykhBell", 16 * T, 6 * T, bell=True, bellSound="sounds/doorbell.mp3", soundRadius=400)
+    b.variable("cheykhStatus", 16 * T, 7 * T, default="available", persist=True)
+    b.area("cheykh-office", 13, 3, 23, 8, focusable=True, zoom_margin=0.25)
+    b.area("cheykh-desk", 14, 5, 17, 5)
 
-    # ---------------- courtyard (x 3..43, y 10..17): the waiting area is in front of the Cheykh's door
+    # ---------------- courtyard (x 3..33, y 10..17): the waiting area is in front of the Cheykh's door
     # the keypad opens to the right of the door, so the status screen goes on the left
-    b.website("cheykh-status-board", 18, 10, 4, 2, "components/cheykh-status.html", allow_api=True)
-    b.put("sign_cheykh", 24, 10, "walldecor", "signs")
-    b.area("waiting-room", 15, 12, 30, 17)
-    b.area("cheykh-bell", 21, 12, 24, 13, bellVariable="cheykhBell", bellPopup="cheykhBellPopup",
+    b.website("cheykh-status-board", 13, 10, 4, 2, "components/cheykh-status.html", allow_api=True)
+    b.put("sign_cheykh", 19, 10, "walldecor", "signs")
+    b.area("waiting-room", 10, 12, 25, 17)
+    b.area("cheykh-bell", 16, 12, 19, 13, bellVariable="cheykhBell", bellPopup="cheykhBellPopup",
            bellButtonText="🔔 Sonner")
-    b.rect("cheykhBellPopup", 16 * T, 12 * T, 5 * T, 48)
-    b.rect("cheykhStatusPopup", 27 * T, 14 * T, 5 * T, 48)
-    b.put("bench", 16, 15); b.put("bench", 28, 15)
-    b.put("fountain", 7, 13)
-    b.area("riad-fountain", 6, 12, 12, 17, playAudio="sounds/fountain.mp3", audioLoop=True, audioVolume=0.25)
-    b.put("orange_tree", 3, 11, top_rows=2); b.put("orange_tree", 42, 11, top_rows=2)
-    b.put("orange_tree", 36, 14, top_rows=2)
-    b.put("bench", 39, 16)
-    for x in (6, 16, 30, 40):
+    b.rect("cheykhBellPopup", 11 * T, 12 * T, 5 * T, 48)
+    b.rect("cheykhStatusPopup", 22 * T, 14 * T, 5 * T, 48)
+    b.put("bench", 11, 15); b.put("bench", 23, 15)
+    b.put("fountain", 5, 13)
+    b.area("riad-fountain", 4, 12, 10, 17, playAudio="sounds/fountain.mp3", audioLoop=True, audioVolume=0.25)
+    b.put("orange_tree", 3, 11, top_rows=2); b.put("orange_tree", 32, 11, top_rows=2)
+    b.put("orange_tree", 28, 14, top_rows=2)
+    b.put("bench", 30, 16)
+    for x in (9, 14, 21, 27):
         b.put("lantern", x, 13, "above")
 
-    # ---------------- tea corner (x 13..19, y 19..24)
-    b.put("sign_tea", 13, 18, "walldecor", "signs")
-    b.put("sofa3", 13, 20)
-    b.put("tea_table_big", 14, 22)
-    b.put("cushion", 13, 23); b.put("cushion", 16, 22); b.put("cushion", 16, 23)
-    b.put("tea_counter", 17, 23)
-    b.put("plant", 19, 20)
-    b.put("lantern", 15, 21, "above")
+    # ---------------- tea corner (x 3..14, y 19..24)
+    b.put("sign_tea", 5, 18, "walldecor", "signs")
+    b.put("sofa", 3, 20)
+    b.put("tea_table_big", 4, 22)
+    b.put("cushion", 3, 23); b.put("cushion", 6, 22); b.put("cushion", 6, 23)
+    b.put("rug", 8, 21, "floor2")
+    b.put("tea_table", 9, 22); b.put("cushion", 8, 22); b.put("cushion", 10, 22)
+    b.put("sofa3", 11, 20)
+    b.put("tea_counter", 11, 23)
+    b.put("plant", 14, 20)
+    b.put("lantern", 5, 21, "above"); b.put("lantern", 12, 22, "above")
 
-    # ---------------- conference room (x 26..43, y 19..24)
-    b.put("sign_conference", 35, 18, "walldecor", "signs")
-    b.put("screen", 27, 19, "walldecor"); b.put("whiteboard", 40, 19, "walldecor")
-    b.put("bismillah", 35, 19, "walldecor")
-    b.put("window", 31, 19, "walldecor"); b.put("window", 43, 19, "walldecor")
-    b.put("conference_table_h", 31, 22)
-    for x in range(31, 37):
+    # ---------------- conference room (x 21..33, y 19..24)
+    b.put("sign_conference", 28, 18, "walldecor", "signs")
+    b.put("screen", 21, 19, "walldecor"); b.put("whiteboard", 29, 19, "walldecor")
+    b.put("window", 24, 19, "walldecor"); b.put("window", 33, 19, "walldecor")
+    b.put("conference_table_h", 24, 22)
+    for x in range(24, 30):
         b.put("chair_front", x, 21); b.put("chair_back", x, 24)
-    b.put("chair_r", 30, 22); b.put("chair_l", 37, 22)
-    b.put("plant", 26, 20); b.put("plant", 43, 23)
-    b.put("lantern", 28, 22, "above"); b.put("lantern", 39, 22, "above")
-    b.area("conference", 26, 19, 43, 24, jitsiRoom="SalleConference", jitsiTrigger="onaction",
+    b.put("chair_r", 23, 22); b.put("chair_l", 30, 22)
+    b.put("plant", 25, 20); b.put("plant", 33, 23)
+    b.put("lantern", 22, 22, "above"); b.put("lantern", 32, 22, "above")
+    b.area("conference", 21, 19, 33, 24, jitsiRoom="SalleConference", jitsiTrigger="onaction",
            jitsiTriggerMessage="ESPACE : rejoindre la réunion", focusable=True, zoom_margin=0.25)
-    b.area("conference-whiteboard", 39, 21, 42, 21, openWebsite="https://wbo.ophir.dev/boards/hatim-al-maliki-conference",
+    b.area("conference-whiteboard", 28, 21, 31, 21, openWebsite="https://wbo.ophir.dev/boards/hatim-al-maliki-conference",
            openWebsiteTrigger="onaction", openWebsiteTriggerMessage="ESPACE : tableau blanc partagé",
            openWebsiteWidth=60)
 
     # ---------------- entrance and garden
-    b.put("gate", 20, 22, "above")
-    b.put("sign_name", 13, 26, "walldecor", "signs")
-    b.put("sign_welcome", 27, 26, "walldecor", "signs")
-    for x in (4, 8, 36, 41):
+    b.put("gate", 15, 22, "above")
+    b.put("sign_name", 8, 26, "walldecor", "signs")
+    b.put("sign_welcome", 22, 26, "walldecor", "signs")
+    for x in (4, 31):
         b.put("window", x, 26, "walldecor")
-    for x in (5, 9, 35, 40):
+    for x in (2, 31):
         b.put("palm", x, 27, top_rows=3)
-    b.put("orange_tree", 17, 28, top_rows=2); b.put("orange_tree", 28, 28, top_rows=2)
-    b.special("start", [(x, y) for x in range(20, 26) for y in (28, 29, 30)])
-    b.rect("welcomePopup", 18 * T, 27 * T, 8 * T, 56)
+    b.put("orange_tree", 12, 28, top_rows=2); b.put("orange_tree", 23, 28, top_rows=2)
+    b.special("start", [(x, y) for x in range(15, 21) for y in (28, 29, 30)])
+    b.rect("welcomePopup", 13 * T, 27 * T, 8 * T, 56)
     return b
 
 
