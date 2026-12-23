@@ -452,10 +452,15 @@ def build_bureau(ts, signs) -> Builder:
     b.put("cheykh_desk", 34, 30)
     b.put("chair_front", 35, 29); b.put("chair_back", 35, 32); b.put("chair_back", 36, 32)
     b.put("sofa", 28, 32); b.put("tea_table_big", 29, 34); b.put("cushion", 28, 35); b.put("cushion", 31, 35)
-    b.put("bookshelf", 41, 32); b.put("orange_tree", 38, 34, top_rows=2)
+    # podium: broadcasts to the whole map (src/main.ts, WA.spaces streaming)
+    b.fill("floor", 38, 33, 42, 35, "stage")
+    b.fill("floor", 38, 36, 42, 36, "stage_front")
+    b.put("lectern", 40, 34)
     b.put("plant", 43, 34)
     for x, y in ((31, 30), (40, 30), (36, 35)):
         b.put("lantern", x, y, "above")
+    b.area("cheykh-podium", 38, 33, 42, 35)
+    b.variable("podiumLive", 40 * T, 33 * T, default=False, persist=False)
     b.special_block("door_closed", "door_closed", 35, 38)
     b.special_block("door_open", "door_open", 35, 38, visible=False)
     b.special("doorstep-cheykh-in", [(x, y) for x in (35, 36) for y in range(36, 40)],
@@ -471,9 +476,12 @@ def build_bureau(ts, signs) -> Builder:
                openSound="sounds/door-open.mp3", closeSound="sounds/door-close.mp3", soundRadius=400)
     b.variable("cheykhBell", 36 * T, 30 * T, bell=True, bellSound="sounds/doorbell.mp3", soundRadius=520)
     b.variable("cheykhStatus", 36 * T, 31 * T, default="available", persist=True)
-    b.area("cheykh-office", 28, 26, 43, 36, silent=True, jitsiRoom="BureauDuCheykh", jitsiTrigger="onaction",
-           jitsiTriggerMessage="ESPACE : entretien privé (visio)", jitsiRoomAdminTag="cheykh",
-           focusable=True, zoom_margin=0.2)
+    # silent zone and private call everywhere in the office except the podium (silent would cut the broadcast)
+    for i, (x0, y0, x1, y1) in enumerate(((28, 26, 43, 32), (28, 33, 37, 36), (43, 33, 43, 36), (38, 36, 42, 36))):
+        b.area(f"cheykh-office-{i + 1}", x0, y0, x1, y1, silent=True, jitsiRoom="BureauDuCheykh",
+               jitsiTrigger="onaction", jitsiTriggerMessage="ESPACE : entretien privé (visio)",
+               jitsiRoomAdminTag="cheykh")
+    b.area("cheykh-office", 28, 26, 43, 36, focusable=True, zoom_margin=0.2)
     b.area("cheykh-desk", 34, 28, 37, 29)
 
     # ---------------- waiting room (x 28..43, y 38..44)

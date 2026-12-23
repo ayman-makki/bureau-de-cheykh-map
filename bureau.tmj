@@ -11,7 +11,7 @@
  "tilewidth": 32,
  "tileheight": 32,
  "nextlayerid": 13,
- "nextobjectid": 48,
+ "nextobjectid": 54,
  "properties": [
   {
    "name": "mapName",
@@ -10930,11 +10930,11 @@
     7,
     7,
     7,
-    7,
-    7,
-    7,
-    7,
-    7,
+    15,
+    15,
+    15,
+    15,
+    15,
     7,
     4,
     4,
@@ -11022,11 +11022,11 @@
     7,
     7,
     7,
-    7,
-    7,
-    7,
-    7,
-    7,
+    15,
+    15,
+    15,
+    15,
+    15,
     7,
     4,
     4,
@@ -11114,11 +11114,11 @@
     7,
     7,
     7,
-    7,
-    7,
-    7,
-    7,
-    7,
+    15,
+    15,
+    15,
+    15,
+    15,
     7,
     4,
     4,
@@ -11206,11 +11206,11 @@
     7,
     7,
     7,
-    7,
-    7,
-    7,
-    7,
-    7,
+    16,
+    16,
+    16,
+    16,
+    16,
     7,
     4,
     4,
@@ -35917,8 +35917,8 @@
     0,
     0,
     0,
-    194,
-    195,
+    0,
+    0,
     0,
     0,
     0,
@@ -36009,8 +36009,8 @@
     0,
     0,
     0,
-    196,
-    197,
+    0,
+    0,
     0,
     0,
     0,
@@ -36100,9 +36100,9 @@
     0,
     0,
     0,
+    254,
     0,
-    198,
-    199,
+    0,
     206,
     0,
     0,
@@ -36192,7 +36192,7 @@
     0,
     0,
     0,
-    0,
+    255,
     0,
     0,
     207,
@@ -36282,8 +36282,8 @@
     0,
     0,
     0,
-    167,
-    168,
+    0,
+    0,
     0,
     0,
     0,
@@ -64845,6 +64845,42 @@
      "id": 25
     },
     {
+     "name": "cheykh-podium",
+     "type": "area",
+     "x": 1216,
+     "y": 1056,
+     "width": 160,
+     "height": 96,
+     "properties": [],
+     "rotation": 0,
+     "visible": true,
+     "id": 26
+    },
+    {
+     "name": "podiumLive",
+     "type": "variable",
+     "x": 1280,
+     "y": 1056,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "default",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "persist",
+       "type": "bool",
+       "value": false
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 27
+    },
+    {
      "name": "cheykhDoor",
      "type": "variable",
      "x": 1152,
@@ -64896,7 +64932,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 26
+     "id": 28
     },
     {
      "name": "cheykhBell",
@@ -64925,7 +64961,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 27
+     "id": 29
     },
     {
      "name": "cheykhStatus",
@@ -64949,15 +64985,15 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 28
+     "id": 30
     },
     {
-     "name": "cheykh-office",
+     "name": "cheykh-office-1",
      "type": "area",
      "x": 896,
      "y": 832,
      "width": 512,
-     "height": 352,
+     "height": 224,
      "properties": [
       {
        "name": "silent",
@@ -64983,7 +65019,134 @@
        "name": "jitsiRoomAdminTag",
        "type": "string",
        "value": "cheykh"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 31
+    },
+    {
+     "name": "cheykh-office-2",
+     "type": "area",
+     "x": 896,
+     "y": 1056,
+     "width": 320,
+     "height": 128,
+     "properties": [
+      {
+       "name": "silent",
+       "type": "bool",
+       "value": true
       },
+      {
+       "name": "jitsiRoom",
+       "type": "string",
+       "value": "BureauDuCheykh"
+      },
+      {
+       "name": "jitsiTrigger",
+       "type": "string",
+       "value": "onaction"
+      },
+      {
+       "name": "jitsiTriggerMessage",
+       "type": "string",
+       "value": "ESPACE : entretien privé (visio)"
+      },
+      {
+       "name": "jitsiRoomAdminTag",
+       "type": "string",
+       "value": "cheykh"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 32
+    },
+    {
+     "name": "cheykh-office-3",
+     "type": "area",
+     "x": 1376,
+     "y": 1056,
+     "width": 32,
+     "height": 128,
+     "properties": [
+      {
+       "name": "silent",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "jitsiRoom",
+       "type": "string",
+       "value": "BureauDuCheykh"
+      },
+      {
+       "name": "jitsiTrigger",
+       "type": "string",
+       "value": "onaction"
+      },
+      {
+       "name": "jitsiTriggerMessage",
+       "type": "string",
+       "value": "ESPACE : entretien privé (visio)"
+      },
+      {
+       "name": "jitsiRoomAdminTag",
+       "type": "string",
+       "value": "cheykh"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 33
+    },
+    {
+     "name": "cheykh-office-4",
+     "type": "area",
+     "x": 1216,
+     "y": 1152,
+     "width": 160,
+     "height": 32,
+     "properties": [
+      {
+       "name": "silent",
+       "type": "bool",
+       "value": true
+      },
+      {
+       "name": "jitsiRoom",
+       "type": "string",
+       "value": "BureauDuCheykh"
+      },
+      {
+       "name": "jitsiTrigger",
+       "type": "string",
+       "value": "onaction"
+      },
+      {
+       "name": "jitsiTriggerMessage",
+       "type": "string",
+       "value": "ESPACE : entretien privé (visio)"
+      },
+      {
+       "name": "jitsiRoomAdminTag",
+       "type": "string",
+       "value": "cheykh"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 34
+    },
+    {
+     "name": "cheykh-office",
+     "type": "area",
+     "x": 896,
+     "y": 832,
+     "width": 512,
+     "height": 352,
+     "properties": [
       {
        "name": "focusable",
        "type": "bool",
@@ -64997,7 +65160,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 29
+     "id": 35
     },
     {
      "name": "cheykh-desk",
@@ -65009,7 +65172,7 @@
      "properties": [],
      "rotation": 0,
      "visible": true,
-     "id": 30
+     "id": 36
     },
     {
      "name": "cheykh-status-board",
@@ -65032,7 +65195,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 31
+     "id": 37
     },
     {
      "name": "waiting-room",
@@ -65044,7 +65207,7 @@
      "properties": [],
      "rotation": 0,
      "visible": true,
-     "id": 32
+     "id": 38
     },
     {
      "name": "cheykh-bell",
@@ -65072,7 +65235,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 33
+     "id": 39
     },
     {
      "name": "cheykhBellPopup",
@@ -65083,7 +65246,7 @@
      "height": 48,
      "rotation": 0,
      "visible": true,
-     "id": 34
+     "id": 40
     },
     {
      "name": "cheykhStatusPopup",
@@ -65094,7 +65257,7 @@
      "height": 48,
      "rotation": 0,
      "visible": true,
-     "id": 35
+     "id": 41
     },
     {
      "name": "prayer-board-riad",
@@ -65117,7 +65280,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 36
+     "id": 42
     },
     {
      "name": "riad-fountain",
@@ -65145,7 +65308,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 37
+     "id": 43
     },
     {
      "name": "open-space-a",
@@ -65157,7 +65320,7 @@
      "properties": [],
      "rotation": 0,
      "visible": true,
-     "id": 38
+     "id": 44
     },
     {
      "name": "focus-corner",
@@ -65175,7 +65338,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 39
+     "id": 45
     },
     {
      "name": "open-space-a-whiteboard",
@@ -65208,7 +65371,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 40
+     "id": 46
     },
     {
      "name": "open-space-b",
@@ -65220,7 +65383,7 @@
      "properties": [],
      "rotation": 0,
      "visible": true,
-     "id": 41
+     "id": 47
     },
     {
      "name": "majlis",
@@ -65258,7 +65421,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 42
+     "id": 48
     },
     {
      "name": "class-room",
@@ -65301,7 +65464,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 43
+     "id": 49
     },
     {
      "name": "class-whiteboard",
@@ -65334,7 +65497,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 44
+     "id": 50
     },
     {
      "name": "from-jardin",
@@ -65352,7 +65515,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 45
+     "id": 51
     },
     {
      "name": "to-jardin",
@@ -65370,7 +65533,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 46
+     "id": 52
     },
     {
      "name": "welcomePopup",
@@ -65381,7 +65544,7 @@
      "height": 56,
      "rotation": 0,
      "visible": true,
-     "id": 47
+     "id": 53
     }
    ],
    "opacity": 1,
@@ -68566,8 +68729,8 @@
     0,
     0,
     0,
-    163,
-    164,
+    0,
+    0,
     0,
     0,
     0,
@@ -68658,8 +68821,8 @@
     0,
     169,
     0,
-    165,
-    166,
+    0,
+    0,
     0,
     0,
     0,
