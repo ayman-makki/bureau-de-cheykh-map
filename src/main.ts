@@ -31,7 +31,6 @@ WA.onInit()
         welcome();
         prayerButton();
         prayerTimes().catch((e) => console.error("prayer times", e));
-        podium().catch((e) => console.error("podium", e));
         if (isBureau()) {
             cheykhStatus();
         }
@@ -128,54 +127,6 @@ async function prayerTimes() {
             }
         }
     }, 20000);
-}
-
-/**
- * Podium in the Cheykh's office. Every visitor joins one streaming space on arrival; whoever
- * stands on the podium streams camera, microphone and screen share to all of them.
- */
-async function podium() {
-    const space = await WA.spaces.joinSpace("cheykh-podium", "streaming", []);
-    if (!isBureau()) {
-        return;
-    }
-    const liveBanner = () =>
-        WA.ui.banner.openBanner({
-            id: "podium",
-            text: "🎙️ Le Cheykh prend la parole - الشيخ يتكلم",
-            bgColor: "#7a2e1f",
-            textColor: "#ffffff",
-            closable: true,
-            timeToClose: 0,
-        });
-    if (WA.state.loadVariable("podiumLive") === true) {
-        liveBanner();
-    }
-    WA.state.onVariableChange("podiumLive").subscribe((live) => {
-        if (live === true) {
-            liveBanner();
-            WA.sound.loadSound(page("sounds/chime.mp3")).play({ volume: 0.4, loop: false });
-        } else {
-            WA.ui.banner.closeBanner();
-        }
-    });
-
-    let hint: ReturnType<typeof WA.ui.displayActionMessage> | undefined;
-    WA.room.area.onEnter("cheykh-podium").subscribe(() => {
-        space.startStreaming();
-        WA.state.saveVariable("podiumLive", true).catch(console.error);
-        hint = WA.ui.displayActionMessage({
-            message: "🎙️ Vous parlez à tout le bureau. Activez micro et caméra. Quittez l'estrade pour arrêter.",
-            type: "message",
-            callback: () => hint?.remove(),
-        });
-    });
-    WA.room.area.onLeave("cheykh-podium").subscribe(() => {
-        space.stopStreaming();
-        WA.state.saveVariable("podiumLive", false).catch(console.error);
-        hint?.remove();
-        hint = undefined;
-    });
 }
 
 function cheykhStatus() {

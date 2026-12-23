@@ -305,8 +305,7 @@ def build_bureau(ts, signs) -> Builder:
     b.put("lectern", 22, 5)
     b.put("plant", 23, 4)
     b.put("lantern", 18, 6, "above")
-    b.area("cheykh-podium", 20, 5, 23, 7)
-    b.variable("podiumLive", 21 * T, 5 * T, default=False, persist=False)
+    # the podium itself is a native map-editor area, written into bureau.wam by tools/wam.py
     b.special_block("door_closed", "door_closed", 17, 10)
     b.special_block("door_open", "door_open", 17, 10, visible=False)
     b.special("doorstep-cheykh-in", [(x, y) for x in (17, 18) for y in range(8, 12)],

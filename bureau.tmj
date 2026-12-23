@@ -11,7 +11,7 @@
  "tilewidth": 32,
  "tileheight": 32,
  "nextlayerid": 14,
- "nextobjectid": 21,
+ "nextobjectid": 19,
  "properties": [
   {
    "name": "mapName",
@@ -14560,42 +14560,6 @@
      "id": 4
     },
     {
-     "name": "cheykh-podium",
-     "type": "area",
-     "x": 640,
-     "y": 160,
-     "width": 128,
-     "height": 96,
-     "properties": [],
-     "rotation": 0,
-     "visible": true,
-     "id": 5
-    },
-    {
-     "name": "podiumLive",
-     "type": "variable",
-     "x": 672,
-     "y": 160,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "properties": [
-      {
-       "name": "default",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "persist",
-       "type": "bool",
-       "value": false
-      }
-     ],
-     "rotation": 0,
-     "visible": true,
-     "id": 6
-    },
-    {
      "name": "cheykhDoor",
      "type": "variable",
      "x": 576,
@@ -14647,7 +14611,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 7
+     "id": 5
     },
     {
      "name": "cheykhBell",
@@ -14676,7 +14640,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 8
+     "id": 6
     },
     {
      "name": "cheykhStatus",
@@ -14700,7 +14664,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 9
+     "id": 7
     },
     {
      "name": "cheykh-office",
@@ -14723,7 +14687,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 10
+     "id": 8
     },
     {
      "name": "cheykh-desk",
@@ -14735,7 +14699,7 @@
      "properties": [],
      "rotation": 0,
      "visible": true,
-     "id": 11
+     "id": 9
     },
     {
      "name": "cheykh-status-board",
@@ -14758,7 +14722,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 12
+     "id": 10
     },
     {
      "name": "waiting-room",
@@ -14770,7 +14734,7 @@
      "properties": [],
      "rotation": 0,
      "visible": true,
-     "id": 13
+     "id": 11
     },
     {
      "name": "cheykh-bell",
@@ -14798,7 +14762,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 14
+     "id": 12
     },
     {
      "name": "cheykhBellPopup",
@@ -14809,7 +14773,7 @@
      "height": 48,
      "rotation": 0,
      "visible": true,
-     "id": 15
+     "id": 13
     },
     {
      "name": "cheykhStatusPopup",
@@ -14820,7 +14784,7 @@
      "height": 48,
      "rotation": 0,
      "visible": true,
-     "id": 16
+     "id": 14
     },
     {
      "name": "riad-fountain",
@@ -14848,7 +14812,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 17
+     "id": 15
     },
     {
      "name": "conference",
@@ -14886,7 +14850,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 18
+     "id": 16
     },
     {
      "name": "conference-whiteboard",
@@ -14919,7 +14883,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 19
+     "id": 17
     },
     {
      "name": "welcomePopup",
@@ -14930,7 +14894,7 @@
      "height": 56,
      "rotation": 0,
      "visible": true,
-     "id": 20
+     "id": 18
     }
    ],
    "opacity": 1,

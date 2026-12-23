@@ -12,8 +12,9 @@
     "signs": "python3 tools/build.py --signs",
     "sounds": "python3 tools/sounds.py",
     "deploy": "bash tools/deploy.sh",
-    "upload": "npm run buildmap && upload-wa-map",
+    "upload": "npm run buildmap && upload-wa-map && python3 tools/wam.py",
     "upload-only": "upload-wa-map",
+    "podium": "python3 tools/wam.py",
     "wokas": "python3 tools/wokas.py"
   },
   "devDependencies": {
