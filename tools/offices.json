@@ -1,0 +1,17 @@
+{
+  "_comment": "Office plates. Edit 'occupant' (Latin or Arabic), then run: npm run signs",
+  "offices": [
+    {"number": 1,  "occupant": ""},
+    {"number": 2,  "occupant": ""},
+    {"number": 3,  "occupant": ""},
+    {"number": 4,  "occupant": ""},
+    {"number": 5,  "occupant": ""},
+    {"number": 6,  "occupant": ""},
+    {"number": 7,  "occupant": ""},
+    {"number": 8,  "occupant": ""},
+    {"number": 9,  "occupant": ""},
+    {"number": 10, "occupant": ""},
+    {"number": 11, "occupant": ""},
+    {"number": 12, "occupant": ""}
+  ]
+}
