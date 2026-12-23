@@ -6,19 +6,16 @@ Carte : <https://play.workadventu.re/_/global/ayman-makki.github.io/bureau-de-ch
 
 ## Ce que contient la carte
 
+Carte compacte pour 5 à 10 personnes : tout s'ouvre sur un petit riad central.
+
 | Lieu | Fonction WorkAdventure |
 |---|---|
-| Entrée, jardin, Riad avec fontaine | Bulles de proximité ; son de la fontaine (`playAudio`) ; panneau des horaires de prière intégré dans la carte |
-| Bureau du Cheykh (centre) | Porte verrouillée : sonnette, digicode, ouverture sans code avec le tag `cheykh` ; podium qui diffuse à toute la carte ; bouton de statut au bureau (Disponible, En entretien, Occupé, En prière, Absent) |
-| Salle d'attente | Sonnette, panneau de statut du Cheykh en direct, message à l'entrée |
-| Musalla, ablutions | Zone silencieuse, mihrab, minbar, rangées de prière, horaires intégrés |
-| Amphithéâtre | Estrade et public dans la même visio ; le public entre micro et caméra coupés ; caméra cadrée sur la salle |
-| Salle de conférence, salle des cours | Visio ; tableaux blancs partagés (WBO) |
-| Majlis | Visio de détente, thé |
-| Bibliothèque | Zone silencieuse ; Coran (quran.com), Shamela, Tanzil, Dorar (nouvel onglet) |
-| 12 bureaux | Plaque nominative à côté de chaque porte |
-| 2 open spaces | Îlots de travail, coin silencieux, coin thé, tableau blanc |
-| Jardin (seconde carte) | Koubba avec visio, coin de dhikr silencieux ; passage par le portail ouest |
+| Bureau du Cheykh (au centre, en haut) | Porte verrouillée : sonnette, digicode, ouverture sans code avec le tag `cheykh` ; podium qui diffuse à toute la carte ; bouton de statut au bureau (Disponible, En entretien, Occupé, En prière, Absent) |
+| Devant sa porte, dans le riad | Sonnette, digicode, panneau de statut en direct, bancs |
+| 8 petits bureaux (4 × 4 cases, la taille d'une bulle) | Plaque nominative à côté de chaque porte |
+| Salle de conférence | Visio, écran, tableau blanc partagé (WBO) |
+| Espace thé | Canapé, thé, bulles de proximité |
+| Riad, entrée | Fontaine avec son (`playAudio`), bulles de proximité |
 
 Le script (`src/main.ts`) ajoute un message de bienvenue, un bouton « 🕌 Prières » dans la barre d'outils, un bandeau pour la prochaine prière et une alerte à chaque heure de prière (Kénitra, méthode marocaine).
 
@@ -31,7 +28,7 @@ Le script (`src/main.ts`) ajoute un message de bienvenue, un bouton « 🕌 Pri�
 | La ville des horaires | `CITY`/`COUNTRY` dans `tools/build.py` et `src/main.ts` |
 | Le plan, le mobilier, les zones | `tools/build.py`, puis `npm run map` |
 
-`npm run map` régénère entièrement `bureau.tmj` et `jardin.tmj` : une modification faite à la main dans Tiled serait écrasée. `npm run signs` ne touche que les panneaux.
+`npm run map` régénère entièrement `bureau.tmj` : une modification faite à la main dans Tiled serait écrasée. `npm run signs` ne touche que les panneaux.
 
 Le digicode figure en clair dans la carte publique : il arrête les visiteurs, pas quelqu'un qui lit le fichier.
 

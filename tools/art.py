@@ -326,11 +326,13 @@ def _key(name: str) -> Image.Image:
 _cache: dict[str, Image.Image] = {}
 
 
-def sprite(name: str, w: int, h: int, *, stretch=False, valign="bottom", scale=1.0) -> Image.Image:
+def sprite(name: str, w: int, h: int, *, stretch=False, valign="bottom", scale=1.0, rotate=0) -> Image.Image:
     """Scale a keyed sprite into a w x h tile block (keeps aspect unless stretch)."""
     if name not in _cache:
         _cache[name] = _key(name)
     src = _cache[name]
+    if rotate:
+        src = src.rotate(rotate, expand=True)
     bw, bh = w * T, h * T
     if stretch:
         tw, th = bw, bh
@@ -601,6 +603,7 @@ def build_main_tileset() -> Tileset:
     ts.add_block("rug_small", sprite("rug", 3, 2, stretch=True), collide="none")
     ts.add_block("rug_big", sprite("rug", 6, 4, stretch=True), collide="none")
     ts.add_block("conference_table", sprite("conference_table", 2, 5, stretch=True), collide="all")
+    ts.add_block("conference_table_h", sprite("conference_table", 6, 2, stretch=True, rotate=90), collide="all")
     ts.add_block("koubba", sprite("koubba", 5, 5), collide="none")
     ts.add_block("bench", sprite("bench", 2, 1), collide="none")
     ts.add_block("cushion", sprite("cushion", 1, 1, scale=0.8, valign="center"), collide="none")
