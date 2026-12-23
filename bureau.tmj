@@ -65088,10 +65088,10 @@
     {
      "name": "cheykhStatusPopup",
      "type": "",
-     "x": 960,
-     "y": 1344,
-     "width": 160,
-     "height": 40,
+     "x": 1216,
+     "y": 1312,
+     "width": 192,
+     "height": 48,
      "rotation": 0,
      "visible": true,
      "id": 35
