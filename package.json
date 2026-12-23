@@ -11,7 +11,8 @@
     "map": "python3 tools/build.py",
     "signs": "python3 tools/build.py --signs",
     "sounds": "python3 tools/sounds.py",
-    "deploy": "bash tools/deploy.sh"
+    "deploy": "bash tools/deploy.sh",
+    "wokas": "python3 tools/wokas.py"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
