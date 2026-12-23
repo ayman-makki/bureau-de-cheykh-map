@@ -488,7 +488,7 @@ def build_bureau(ts, signs) -> Builder:
     b.area("cheykh-bell", 34, 40, 37, 41, bellVariable="cheykhBell", bellPopup="cheykhBellPopup",
            bellButtonText="🔔 Sonner")
     b.rect("cheykhBellPopup", 29 * T, 40 * T, 5 * T, 48)
-    b.rect("cheykhStatusPopup", 38 * T, 41 * T, 6 * T, 48)
+    b.rect("cheykhStatusPopup", 40 * T, 43 * T, 4 * T, 48)
 
     # ---------------- riad (x 24..47, y 46..57)
     b.put("fountain", 34, 50)

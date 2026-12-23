@@ -65088,9 +65088,9 @@
     {
      "name": "cheykhStatusPopup",
      "type": "",
-     "x": 1216,
-     "y": 1312,
-     "width": 192,
+     "x": 1280,
+     "y": 1376,
+     "width": 128,
      "height": 48,
      "rotation": 0,
      "visible": true,
