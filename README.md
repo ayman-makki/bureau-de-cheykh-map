@@ -9,7 +9,7 @@ Carte : <https://play.workadventu.re/_/global/ayman-makki.github.io/bureau-de-ch
 | Lieu | Fonction WorkAdventure |
 |---|---|
 | Entrée, jardin, Riad avec fontaine | Bulles de proximité ; son de la fontaine (`playAudio`) ; panneau des horaires de prière intégré dans la carte |
-| Bureau du Cheykh (centre) | Porte verrouillée : sonnette, digicode, ouverture sans code avec le tag `cheykh` ; zone silencieuse ; visio privée (Jitsi, modérateur `cheykh`) ; bouton de statut au bureau (Disponible, En entretien, Occupé, En prière, Absent) |
+| Bureau du Cheykh (centre) | Porte verrouillée : sonnette, digicode, ouverture sans code avec le tag `cheykh` ; podium qui diffuse à toute la carte ; visio privée (Jitsi, modérateur `cheykh`) ; bouton de statut au bureau (Disponible, En entretien, Occupé, En prière, Absent) |
 | Salle d'attente | Sonnette, panneau de statut du Cheykh en direct, message à l'entrée |
 | Musalla, ablutions | Zone silencieuse, mihrab, minbar, rangées de prière, horaires intégrés |
 | Amphithéâtre | Estrade et public dans la même visio ; le public entre micro et caméra coupés ; caméra cadrée sur la salle |

@@ -64996,11 +64996,6 @@
      "height": 224,
      "properties": [
       {
-       "name": "silent",
-       "type": "bool",
-       "value": true
-      },
-      {
        "name": "jitsiRoom",
        "type": "string",
        "value": "BureauDuCheykh"
@@ -65033,11 +65028,6 @@
      "width": 320,
      "height": 128,
      "properties": [
-      {
-       "name": "silent",
-       "type": "bool",
-       "value": true
-      },
       {
        "name": "jitsiRoom",
        "type": "string",
@@ -65072,11 +65062,6 @@
      "height": 128,
      "properties": [
       {
-       "name": "silent",
-       "type": "bool",
-       "value": true
-      },
-      {
        "name": "jitsiRoom",
        "type": "string",
        "value": "BureauDuCheykh"
@@ -65109,11 +65094,6 @@
      "width": 160,
      "height": 32,
      "properties": [
-      {
-       "name": "silent",
-       "type": "bool",
-       "value": true
-      },
       {
        "name": "jitsiRoom",
        "type": "string",

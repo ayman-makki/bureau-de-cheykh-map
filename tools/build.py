@@ -476,9 +476,9 @@ def build_bureau(ts, signs) -> Builder:
                openSound="sounds/door-open.mp3", closeSound="sounds/door-close.mp3", soundRadius=400)
     b.variable("cheykhBell", 36 * T, 30 * T, bell=True, bellSound="sounds/doorbell.mp3", soundRadius=520)
     b.variable("cheykhStatus", 36 * T, 31 * T, default="available", persist=True)
-    # silent zone and private call everywhere in the office except the podium (silent would cut the broadcast)
+    # private call everywhere in the office except on the podium
     for i, (x0, y0, x1, y1) in enumerate(((28, 26, 43, 32), (28, 33, 37, 36), (43, 33, 43, 36), (38, 36, 42, 36))):
-        b.area(f"cheykh-office-{i + 1}", x0, y0, x1, y1, silent=True, jitsiRoom="BureauDuCheykh",
+        b.area(f"cheykh-office-{i + 1}", x0, y0, x1, y1, jitsiRoom="BureauDuCheykh",
                jitsiTrigger="onaction", jitsiTriggerMessage="ESPACE : entretien privé (visio)",
                jitsiRoomAdminTag="cheykh")
     b.area("cheykh-office", 28, 26, 43, 36, focusable=True, zoom_margin=0.2)
