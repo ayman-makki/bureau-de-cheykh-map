@@ -3,8 +3,12 @@
 
 Each file is a 96x128 sheet (3 frames x 4 directions: down, left, right, up) drawn on the
 silhouette of WorkAdventure's default body (tools/woka_body_mask.png), so the layers line up
-with the built-in bodies and eyes. Upload them in the WorkAdventure admin (paid plan):
+with the built-in bodies and eyes. Upload them in the WorkAdventure admin:
 clothes_* as "Clothes", hat_* as "Hats", beard_* as "Accessories".
+
+The PRESETS are also written whole into wokas/complets/ (body + eyes + layers in one sheet),
+to upload as "Woka": a ready-made character picked on the first screen. The bodies and eyes
+in tools/woka_base/ are WorkAdventure's own default ones.
 """
 from __future__ import annotations
 
@@ -16,6 +20,8 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "wokas"
+COMPLETE = OUT / "complets"
+BASE = Path(__file__).parent / "woka_base"
 MASK = np.array(Image.open(Path(__file__).parent / "woka_body_mask.png")) > 0
 
 DOWN, LEFT, RIGHT, UP = range(4)
@@ -269,7 +275,7 @@ LAYERS = {
     "beard_blanche": beard((226, 226, 222)),
 }
 
-# Ready-made combinations shown in the preview (body tone, layers).
+# Ready-made characters (body tone, layers): shown in the preview and written to wokas/complets/.
 PRESETS = {
     "Le Cheykh": (4, ["clothes_bisht_noir_or", "beard_blanche", "hat_imama_blanche"]),
     "Talib": (7, ["clothes_thobe_blanc", "beard_noire", "hat_kufi_blanc"]),
@@ -282,22 +288,30 @@ PRESETS = {
 }
 
 
-def preview(customisation: Path | None):
-    """Contact sheet: every preset walking down, left, right and up (needs WA default body/eyes)."""
+def character(tone: int, layers: list[str]) -> Image.Image:
+    """Full 96x128 Woka: WA body, WA eyes, then clothes, hat and beard (WorkAdventure's layer order)."""
+    full = Image.new("RGBA", (96, 128))
+    stack = [BASE / f"character_color{tone}.png", BASE / "character_eyes1.png"]
+    stack += [OUT / f"{n}.png" for n in sorted(layers, key=lambda n: ("beard" in n, "hat" in n))]
+    for path in stack:
+        full.alpha_composite(Image.open(path).convert("RGBA"))
+    return full
+
+
+def slug(name: str) -> str:
+    plain = name.lower().replace("œ", "oe").replace("(", "").replace(")", "")
+    return "woka_" + "_".join(plain.split())
+
+
+def preview():
+    """Contact sheet: every preset walking down, left, right and up."""
     cell, scale = 32, 4
     cols = 4
     img = Image.new("RGBA", (len(PRESETS) * (cols * cell + 8) * scale, (cell + 10) * scale), (236, 228, 208, 255))
     d = ImageDraw.Draw(img)
     label = ImageFont.truetype(str(Path(__file__).parent / "fonts" / "DejaVuSansCondensed-Bold.ttf"), 22)
     for i, (name, (tone, layers)) in enumerate(PRESETS.items()):
-        stack = []
-        if customisation:
-            stack.append(Image.open(customisation / "character_color" / f"character_color{tone}.png").convert("RGBA"))
-            stack.append(Image.open(customisation / "character_eyes" / "character_eyes1.png").convert("RGBA"))
-        stack += [Image.open(OUT / f"{n}.png") for n in sorted(layers, key=lambda n: ("beard" in n, "hat" in n))]
-        full = Image.new("RGBA", (96, 128))
-        for s in stack:
-            full.alpha_composite(s)
+        full = character(tone, layers)
         tile = Image.new("RGBA", (cols * cell, cell))
         for row in range(4):
             tile.alpha_composite(full.crop((32, row * 32, 64, row * 32 + 32)), (row * cell, 0))
@@ -311,9 +325,11 @@ def main():
     OUT.mkdir(exist_ok=True)
     for name, draw in LAYERS.items():
         sheet(draw).save(OUT / f"{name}.png")
-    wa = Path("/tmp/wa/play/public/resources/customisation")
-    preview(wa if wa.exists() else None).save(OUT / "preview.png")
-    print(f"{len(LAYERS)} layers written to {OUT}")
+    COMPLETE.mkdir(exist_ok=True)
+    for name, (tone, layers) in PRESETS.items():
+        character(tone, layers).save(COMPLETE / f"{slug(name)}.png")
+    preview().save(OUT / "preview.png")
+    print(f"{len(LAYERS)} layers written to {OUT}, {len(PRESETS)} complete Wokas to {COMPLETE}")
 
 
 if __name__ == "__main__":

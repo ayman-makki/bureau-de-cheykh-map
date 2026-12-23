@@ -60,8 +60,10 @@ Les pages de `components/` sont publiées avec la carte et s'affichent dans la c
 
 ![Wokas](wokas/preview.png)
 
-Import : tableau d'administration, « Import custom Woka or Companion texture », un fichier à la fois (96 × 128) : `clothes_*` en « Clothes », `hat_*` en « Hats », `beard_*` en « Accessories ». WorkAdventure n'offre pas d'API pour cet import.
+`wokas/complets/` contient les 8 personnages de l'aperçu en une seule image chacun (corps, yeux et vêtements) : Le Cheykh, Talib, Marocain, Khaliji, Imam, trois sœurs.
+
+Import : tableau d'administration, « Import custom Woka or Companion texture », un fichier à la fois (96 × 128) : `wokas/complets/*` en « Woka » (personnage tout prêt, choisi sur le premier écran), `clothes_*` en « Clothes », `hat_*` en « Hats », `beard_*` en « Accessories ». WorkAdventure n'offre pas d'API pour cet import.
 
 ## Crédits
 
-Tuiles et objets créés pour cette carte. Polices : Noto (SIL OFL 1.1) et DejaVu (licence Bitstream Vera), dans `tools/fonts/`. Silhouette des Wokas : corps par défaut de WorkAdventure.
+Tuiles et objets créés pour cette carte. Polices : Noto (SIL OFL 1.1) et DejaVu (licence Bitstream Vera), dans `tools/fonts/`. Silhouette des Wokas, corps et yeux des Wokas complets (`tools/woka_base/`) : ceux de WorkAdventure.
